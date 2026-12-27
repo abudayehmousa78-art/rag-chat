@@ -261,16 +261,19 @@ st.markdown(
 # الشريط الجانبي
 with st.sidebar:
     st.markdown("### الإعدادات")
-    api_key = st.text_input(
-        "GEMINI_API_KEY",
-        value=os.getenv("GEMINI_API_KEY", "").strip(),
-        type="password",
-    )
+    try:
+        secret_key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+    except Exception:
+        secret_key = ""
+    api_key = secret_key or os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        st.error("GEMINI_API_KEY غير مضبوط في Streamlit Secrets.")
+        st.stop()
     model_name = st.text_input("نموذج Gemini", value=DEFAULT_LLM_MODEL)
 
     st.divider()
     st.markdown("### التحكم بالاسترجاع")
-    max_distance = st.slider("حد المسافة (L2)", 0.4, 2.2, 1.35, 0.05)
+    max_distance = st.slider("حد المسافة (L2)", 0.4, 2.2, 1.75, 0.05)
     top_k = st.slider("عدد المقاطع (k)", 2, 10, 5, 1)
 
     st.divider()
