@@ -3,6 +3,18 @@ import streamlit as st
 from dotenv import load_dotenv
 from rag_engine import DEFAULT_LLM_MODEL, answer_question, build_vector_store
 
+def get_gemini_api_key() -> str:
+    try:
+        key = st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        key = ""
+    return (key or os.getenv("GEMINI_API_KEY", "")).strip()
+
+api_key = get_gemini_api_key()
+if not api_key:
+    st.error("المفتاح غير مضبوط على السيرفر. أضف GEMINI_API_KEY في Streamlit Secrets.")
+    st.stop()
+
 load_dotenv()
 st.set_page_config(
     page_title="اعطيني ملفاتك عشان اساعدك",
