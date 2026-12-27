@@ -321,7 +321,7 @@ if prompt:
     with st.chat_message("user", avatar="🧑🏻‍💻"):
         st.markdown(prompt)
 
-    with st.chat_message("assistant", avatar="✦"):
+    with st.chat_message("assistant"):
         with st.spinner("جاري البحث في الملفات..."):
             reply, sources = answer_question(
                 st.session_state.vector_store,
