@@ -308,7 +308,7 @@ if not st.session_state.messages:
 
 # عرض الرسائل
 for msg in st.session_state.messages:
-    avatar = "🧑🏻‍💻" if msg["role"] == "user" else "✦"
+    avatar = "🧑🏻‍💻" if msg["role"] == "user" else "🤖"
     with st.chat_message(msg["role"], avatar=avatar):
         st.markdown(msg["content"])
         if msg["role"] == "assistant":
