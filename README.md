@@ -32,3 +32,5 @@ https://rag-chat-6b3rcxrvftpamzjo2ppvpp.streamlit.app/
 2. أضف السطر التالي:
    ```toml
    GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"
+---
+
