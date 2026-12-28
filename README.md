@@ -3,7 +3,7 @@
 تطبيق ويب مبني بـ **Streamlit** و**LangChain / FAISS** و**Google Gemini API** يتيح رفع ملفات (`PDF`, `TXT`, `MD`) وطرح أسئلة عليها بالعربية أو الإنجليزية والحصول على إجابات موثّقة من محتوى الملفات فقط (Retrieval-Augmented Generation).
 
 🔗 **الرابط المباشر للتطبيق:**  
-https://rag-chat-6b3rcxvftparnzjo2ppvpp.streamlit.app
+https://rag-chat-6b3rcxrvftpamzjo2ppvpp.streamlit.app/
 
 ---
 
